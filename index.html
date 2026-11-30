@@ -1935,6 +1935,69 @@
       .hero-art__core { animation:none !important; }
       .screen:not(#screen-home) { animation:none; }
     }
+    /* Cortex Club · parcours multijoueur repensé */
+    .multi-entry { position:relative; isolation:isolate; border:1px solid var(--border); border-radius:28px; background:radial-gradient(ellipse at 5% 0%,rgba(82,216,194,.14),transparent 42%),linear-gradient(145deg,color-mix(in srgb,var(--card-solid) 96%,transparent),color-mix(in srgb,var(--card-solid) 82%,#263e32)); box-shadow:0 24px 70px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08); }
+    .multi-entry::before { content:"✦"; position:absolute; right:28%; top:17%; color:var(--accent); opacity:.38; font-size:2rem; animation:cc-twinkle 3.2s ease-in-out infinite alternate; }
+    .multi-entry__copy h2 { max-width:11ch; font-size:clamp(2rem,4vw,3.5rem); line-height:1.02; }
+    .multi-entry__copy p { max-width:34ch; line-height:1.7; }
+    .multi-entry__actions { gap:18px; }
+    .multi-entry__actions>#multi-create { min-height:62px; justify-content:center; font-size:1.08rem; }
+    .multi-join-form { grid-template-columns:1fr 1fr; padding:16px; border:1px solid var(--border); border-radius:18px; background:color-mix(in srgb,var(--bg) 32%,transparent); }
+    .multi-join-form label:first-child,.multi-join-form label:nth-child(2),.multi-avatar-label,.multi-join-form button { grid-column:1/-1; grid-row:auto; }
+    .multi-join-form label { gap:8px; color:var(--text); font-size:.83rem; font-weight:700; }
+    .multi-join-form input { min-height:48px; border-radius:12px; }
+    #multi-pin-input { font:800 1.1rem var(--mono); letter-spacing:.16em; }
+    .multi-setup-card { width:min(920px,100%); max-width:920px; padding:clamp(24px,5vw,58px); overflow:hidden; border:1px solid var(--border); border-radius:30px; border-top:1px solid var(--border); background:radial-gradient(ellipse at 95% 4%,rgba(82,216,194,.13),transparent 35%),linear-gradient(145deg,var(--card-solid),color-mix(in srgb,var(--card-solid) 82%,#293b2c)); box-shadow:0 30px 90px rgba(0,0,0,.32); }
+    .setup-progress { display:flex; align-items:center; gap:12px; max-width:520px; margin:0 0 42px; color:var(--muted); font:800 .74rem var(--mono); }
+    .setup-progress span { display:grid; grid-template-columns:auto auto; align-items:center; gap:7px; white-space:nowrap; }
+    .setup-progress small { font:600 .74rem var(--font); }
+    .setup-progress i { height:1px; flex:1; background:var(--border-strong); }
+    .setup-progress .is-current { color:var(--accent); }
+    .setup-progress .is-done { color:var(--accent-2); }
+    .multi-setup-card h1 { max-width:14ch; margin:10px 0 14px; font-size:clamp(2.4rem,6vw,4.8rem); line-height:.98; letter-spacing:-.055em; }
+    .multi-setup-card .multi-share-hint { max-width:48ch; margin:0; line-height:1.65; text-align:left; }
+    .host-avatar-preview { display:grid; place-items:center; width:118px; height:118px; margin:22px 0 24px; border:1px solid rgba(201,243,108,.32); border-radius:34px; background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 42%),linear-gradient(145deg,rgba(82,216,194,.27),rgba(201,243,108,.13)); box-shadow:inset 0 1px rgba(255,255,255,.26),0 20px 40px rgba(0,0,0,.25); font-size:4rem; transform:perspective(500px) rotateY(-9deg) rotateX(6deg); animation:cc-float 4s ease-in-out infinite; }
+    .host-avatar-choice { margin-top:24px; color:var(--muted); font-size:.84rem; font-weight:700; }
+    .avatar-picker { display:flex; flex-wrap:wrap; gap:9px; margin-top:10px; }
+    .avatar-choice { display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid var(--border); border-radius:15px; background:var(--surface); font-size:1.55rem; cursor:pointer; transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s; }
+    .avatar-choice:hover { transform:translateY(-4px) rotate(-3deg); border-color:var(--accent-2); box-shadow:0 9px 18px rgba(0,0,0,.2); }
+    .avatar-choice[aria-pressed="true"] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 16%,var(--card)); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),0 8px 20px rgba(0,0,0,.2); transform:translateY(-2px) scale(1.06); }
+    .avatar-picker__value { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%)!important; }
+    .multi-host-name-field { max-width:520px; margin:28px 0 0; }
+    .multi-host-name-field input { min-height:58px; border-radius:14px; font-size:1.1rem; }
+    .multi-host-settings { max-width:650px; margin:30px 0 20px; gap:14px; }
+    .multi-host-settings label { gap:9px; color:var(--text); font-size:.86rem; font-weight:700; }
+    .multi-host-settings select { min-height:58px; padding:12px 15px; border-radius:14px; font:700 .98rem var(--font); }
+    .multi-setup-card > .button { min-height:60px; justify-content:center; }
+    #multi-setup-message { margin-left:0; }
+    .multi-room { max-width:1080px; padding:clamp(20px,4vw,42px); border:1px solid var(--border); border-radius:30px; border-top:1px solid var(--border); background:radial-gradient(ellipse at 90% 5%,rgba(82,216,194,.12),transparent 34%),linear-gradient(145deg,var(--card-solid),color-mix(in srgb,var(--card-solid) 86%,#263e32)); box-shadow:0 30px 90px rgba(0,0,0,.3); }
+    .lobby-hero { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:26px; align-items:center; margin:28px 0 26px; padding:clamp(18px,3vw,30px); border:1px solid var(--border); border-radius:24px; background:linear-gradient(130deg,rgba(201,243,108,.08),rgba(82,216,194,.08)); }
+    .live-pill { display:inline-flex; align-items:center; gap:8px; color:var(--accent-2); font:800 .7rem var(--mono); letter-spacing:.12em; }
+    .live-pill i { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px rgba(201,243,108,.11); animation:cc-twinkle 1.4s infinite alternate; }
+    .lobby-hero .multi-label { margin:19px 0 8px; text-align:left; }
+    .lobby-hero .multi-pin { text-align:left; font-size:clamp(3rem,8vw,5.8rem); letter-spacing:.09em; text-shadow:0 0 34px rgba(201,243,108,.2); }
+    .lobby-hero .multi-share-hint { max-width:48ch; margin:12px 0 18px; text-align:left; }
+    .lobby-hero .multi-share { margin:0; }
+    .lobby-qr-wrap { display:grid; justify-items:center; gap:11px; padding:18px; border:1px solid rgba(255,255,255,.2); border-radius:22px; background:#fff; color:#1c2922; box-shadow:0 18px 42px rgba(0,0,0,.2); transform:rotate(2deg); transition:transform .35s; }
+    .lobby-qr-wrap:hover { transform:rotate(0) translateY(-4px); }
+    .lobby-qr-wrap img { display:block; width:min(100%,176px); aspect-ratio:1; image-rendering:pixelated; }
+    .lobby-qr-wrap span { font:800 .58rem var(--mono); letter-spacing:.12em; }
+    .multi-room__top--sub { margin:30px 0 12px; }
+    .multi-room__top--sub h2 { font:800 1.2rem var(--font); }
+    .multi-host-self { display:inline-flex; align-items:center; gap:10px; margin:0 0 12px; padding:8px 14px 8px 8px; border:1px solid color-mix(in srgb,var(--accent-2) 38%,var(--border)); border-radius:999px; background:color-mix(in srgb,var(--accent-2) 8%,var(--card-solid)); }
+    .host-self__avatar { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:linear-gradient(145deg,rgba(82,216,194,.27),rgba(201,243,108,.16)); font-size:1.55rem; }
+    .multi-host-self strong,.multi-host-self small { display:block; }
+    .multi-host-self small { margin-top:2px; color:var(--muted); font-size:.7rem; }
+    .multi-player-list { min-height:138px; align-content:flex-start; gap:12px; padding:18px; border:1px solid var(--border); border-radius:20px; background:rgba(0,0,0,.12); }
+    .multi-player-chip { display:flex; align-items:center; gap:9px; padding:9px 14px 9px 10px; border-radius:999px; background:linear-gradient(145deg,var(--card-solid),color-mix(in srgb,var(--accent-2) 12%,var(--card-solid))); font-weight:800; box-shadow:0 8px 17px rgba(0,0,0,.16); }
+    #multi-host-start { min-height:62px; width:min(100%,430px); justify-content:center; margin:24px auto 0; font-size:1.02rem; }
+    #multi-host-start:disabled { opacity:.56; filter:grayscale(.4); }
+    .multi-room__footnote { margin-top:16px; }
+    @keyframes cc-float { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+    @keyframes cc-twinkle { from { opacity:.35; transform:scale(.9); } to { opacity:1; transform:scale(1.08); } }
+    @media(max-width:760px) { .multi-entry::before { right:8%; top:10%; } .lobby-hero { grid-template-columns:1fr; } .lobby-qr-wrap { width:min(100%,230px); justify-self:center; transform:none; } .lobby-hero .multi-share { flex-direction:column; } .multi-setup-card { border-radius:23px; } .setup-progress { margin-bottom:30px; } }
+    @media(max-width:430px) { .multi-join-form { padding:12px; } .avatar-choice { width:43px; height:43px; } .multi-setup-card { padding:22px 17px; } .setup-progress { gap:7px; } .setup-progress span { gap:4px; } .setup-progress small { font-size:.65rem; } }
+    @media(prefers-reduced-motion:reduce) { .host-avatar-preview,.multi-entry::before,.live-pill i { animation:none!important; } .avatar-choice,.lobby-qr-wrap { transition:none!important; } }
 </style>
 </head>
 <body>
@@ -2092,7 +2155,7 @@
           <form id="multi-join-form" class="multi-join-form">
             <label><span>Code de la salle</span><input id="multi-pin-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
             <label><span>Ton pseudo</span><input id="multi-name-input" maxlength="18" autocomplete="nickname" placeholder="Ex. Alex" required></label>
-            <label class="multi-avatar-label"><span>Avatar</span><select id="multi-avatar"><option>🧠</option><option>🚀</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐙</option><option>🐝</option><option>🦄</option></select></label>
+            <div class="multi-avatar-label"><span>Choisis ton personnage</span><div class="avatar-picker" id="multi-avatar-picker" role="group" aria-label="Choix du personnage"></div><select id="multi-avatar" class="avatar-picker__value" tabindex="-1" aria-hidden="true"><option>🧠</option><option>🚀</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐙</option><option>🐝</option><option>🦄</option><option>🐯</option><option>🐧</option><option>🐲</option><option>🦋</option><option>🐨</option><option>🦖</option><option>🐬</option><option>🦉</option></select></div>
             <button type="submit" class="button button--ghost">Rejoindre</button>
           </form>
           <p class="multi-message" id="multi-entry-message" role="status" aria-live="polite">Saisis le code reçu et ton pseudo. Pour jouer à distance, tout le monde doit ouvrir la même adresse publique du quiz.</p>
@@ -2269,10 +2332,13 @@
     <section class="screen" id="screen-host-profile" hidden aria-labelledby="multi-profile-title">
       <div class="card multi-room multi-setup-card">
         <button type="button" class="text-button" id="multi-profile-back">← Retour</button>
-        <p class="multi-kicker">ÉTAPE 1 SUR 2 · TON PROFIL</p>
-        <h1 id="multi-profile-title">Qui anime la partie ?</h1>
-        <p class="multi-share-hint">Choisis le pseudo qui apparaîtra sur l’écran de la salle.</p>
+        <div class="setup-progress"><span class="is-current">01 <small>Profil</small></span><i></i><span>02 <small>Réglages</small></span><i></i><span>03 <small>Salon</small></span></div>
+        <p class="multi-kicker">TON ESPACE DE JEU</p>
+        <div class="host-avatar-preview" id="host-avatar-preview" aria-hidden="true">🧠</div>
+        <h1 id="multi-profile-title">On joue sous quel nom ?</h1>
+        <p class="multi-share-hint">Crée ton profil d’animateur, puis prépare une partie à ton image.</p>
         <label class="multi-host-name-field"><span>Ton pseudo</span><input id="multi-host-name" maxlength="18" autocomplete="nickname" placeholder="Ex. Alex" required></label>
+        <div class="host-avatar-choice"><span>Ton personnage</span><div class="avatar-picker" id="host-avatar-picker" role="group" aria-label="Choix du personnage animateur"></div></div>
         <p class="multi-message" id="multi-profile-message" role="status" aria-live="polite"></p>
         <button type="button" class="button button--big" id="multi-profile-continue">Continuer vers les paramètres →</button>
       </div>
@@ -2282,9 +2348,10 @@
     <section class="screen" id="screen-host-options" hidden aria-labelledby="multi-options-title">
       <div class="card multi-room multi-setup-card">
         <button type="button" class="text-button" id="multi-options-back">← Modifier le pseudo</button>
-        <p class="multi-kicker">ÉTAPE 2 SUR 2 · PARAMÈTRES</p>
-        <h1 id="multi-options-title">Prépare ta partie</h1>
-        <p class="multi-share-hint">La salle sera créée après validation. Les chapitres sélectionnés sur l’accueil seront utilisés.</p>
+        <div class="setup-progress"><span class="is-done">01 <small>Profil</small></span><i></i><span class="is-current">02 <small>Réglages</small></span><i></i><span>03 <small>Salon</small></span></div>
+        <p class="multi-kicker">CONFIGURATION DE LA PARTIE</p>
+        <h1 id="multi-options-title">À toi de choisir le rythme.</h1>
+        <p class="multi-share-hint">Tes chapitres choisis sur l’accueil seront inclus. Tu pourras lancer quand tout le monde sera là.</p>
         <div class="multi-host-settings">
           <label>Nombre de questions<select id="multi-question-count"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="all">Toutes</option></select></label>
           <label>Temps par question<select id="multi-time-limit"><option value="10">10 secondes</option><option value="15">15 secondes</option><option value="20" selected>20 secondes</option><option value="30">30 secondes</option><option value="45">45 secondes</option></select></label>
@@ -2299,10 +2366,9 @@
       <div class="card multi-room">
         <div class="multi-room__top"><div><span class="multi-kicker">PARTIE EN DIRECT · <strong id="multi-host-creator"></strong></span><h1 id="multi-host-title">Salle animateur</h1></div><button type="button" class="button button--ghost" id="multi-host-close">Fermer la salle</button></div>
         <div id="multi-host-lobby" class="multi-panel">
-          <p class="multi-label">CODE DE LA PARTIE</p><div class="multi-pin" id="multi-host-pin">------</div>
-          <p class="multi-share-hint">Les joueurs ouvrent l’adresse ci-dessous sur un appareil connecté au même Wi-Fi.</p>
-          <div class="multi-share"><input id="multi-share-url" readonly aria-label="Adresse à partager"><button type="button" class="button button--ghost" id="multi-copy-url">Copier</button></div>
+          <div class="lobby-hero"><div class="lobby-hero__copy"><span class="live-pill"><i></i> SALON OUVERT</span><p class="multi-label">TON CODE DE PARTIE</p><div class="multi-pin" id="multi-host-pin">------</div><p class="multi-share-hint">Partage le code ou scanne le QR pour rejoindre depuis n’importe quel appareil.</p><div class="multi-share"><input id="multi-share-url" readonly aria-label="Adresse à partager"><button type="button" class="button button--ghost" id="multi-copy-url">Copier le lien</button></div></div><div class="lobby-qr-wrap"><img id="multi-join-qr" alt="QR code pour rejoindre cette partie" width="176" height="176"><span>SCANNE POUR REJOINDRE</span></div></div>
           <div class="multi-room__top multi-room__top--sub"><h2>Joueurs <span class="multi-count" id="multi-host-player-count">0</span></h2><span id="multi-host-status">En attente…</span></div>
+          <div class="multi-host-self" id="multi-host-self"></div>
           <div class="multi-player-list" id="multi-host-player-list"></div>
           <button type="button" class="button button--big" id="multi-host-start" disabled>Lancer quand les joueurs sont prêts</button>
           <p class="multi-room__footnote" id="multi-host-bank-note"></p>
@@ -4366,14 +4432,14 @@ Alice,85
   /* =========================================================
      15. Partie multijoueur en direct
      ========================================================= */
-  const multi = { role: null, pin: null, token: null, hostName: '', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
+  const multi = { role: null, pin: null, token: null, hostName: '', hostAvatar: '🧠', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
   const MULTI_SYMBOLS = ['◆', '●', '▲', '■', '✦', '⬟'];
   const MULTI_COLORS = ['#b94d42', '#337ca0', '#b18629', '#577747'];
   const multiSessionKey = 'quiz:multi-session';
   const multiSetMessage = (message) => {
     ['#multi-entry-message', '#multi-profile-message', '#multi-setup-message'].forEach((selector) => { const target = $(selector); if (target) target.textContent = message || ''; });
   };
-  const multiSaveSession = () => { try { localStorage.setItem(multiSessionKey, JSON.stringify({ role: multi.role, pin: multi.pin, token: multi.token, hostName: multi.hostName, bankSize: multi.bankSize, questionCount: multi.questionCount, timeLimit: multi.timeLimit, shareUrl: multi.shareUrl })); } catch (error) { /* stockage indisponible */ } };
+  const multiSaveSession = () => { try { localStorage.setItem(multiSessionKey, JSON.stringify({ role: multi.role, pin: multi.pin, token: multi.token, hostName: multi.hostName, hostAvatar: multi.hostAvatar, bankSize: multi.bankSize, questionCount: multi.questionCount, timeLimit: multi.timeLimit, shareUrl: multi.shareUrl })); } catch (error) { /* stockage indisponible */ } };
   const multiClearSession = () => { try { localStorage.removeItem(multiSessionKey); } catch (error) { /* stockage indisponible */ } };
 
   const multiRequest = async (url, body) => {
@@ -4395,6 +4461,22 @@ Alice,85
   };
   const multiEndpoint = (action) => `/api/rooms/${multi.pin}/${action}`;
   const multiTokenUrl = (action) => `${multiEndpoint(action)}?token=${encodeURIComponent(multi.token)}`;
+  const renderAvatarPicker = (container, selected, onSelect) => {
+    if (!container) return;
+    const avatars = ['🧠','🚀','🦊','🐼','🐸','🐙','🐝','🦄','🐯','🐧','🐲','🦋','🐨','🦖','🐬','🦉'];
+    container.replaceChildren();
+    avatars.forEach((avatar, index) => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'avatar-choice'; button.textContent = avatar;
+      button.setAttribute('aria-label', `Personnage ${index + 1} : ${avatar}`);
+      button.setAttribute('aria-pressed', String(avatar === selected));
+      button.addEventListener('click', () => {
+        container.querySelectorAll('.avatar-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+        onSelect(avatar);
+      });
+      container.append(button);
+    });
+  };
 
   const buildMultiBank = () => {
     const chapters = settings.chapters;
@@ -4478,6 +4560,7 @@ Alice,85
     if (state.role === 'host') {
       if (currentScreen !== 'host') showScreen('host');
       $('#multi-host-creator').textContent = state.hostName || multi.hostName || 'Animateur';
+      $('#multi-host-self').innerHTML = `<span class="host-self__avatar">${escapeHtml(state.hostAvatar || multi.hostAvatar)}</span><span><strong>${escapeHtml(state.hostName || multi.hostName)}</strong><small>Animateur</small></span>`;
       $('#multi-host-pin').textContent = state.pin;
       $('#multi-host-player-count').textContent = String(state.onlineCount);
       $('#multi-host-status').textContent = `${state.onlineCount} connecté${state.onlineCount === 1 ? '' : 's'} · ${state.answeredCount} réponse${state.answeredCount === 1 ? '' : 's'}`;
@@ -4556,11 +4639,12 @@ Alice,85
     $('#multi-setup-create').disabled = true;
     multiSetMessage('Création de la salle…');
     try {
-      const room = await multiRequest('/api/create', { questions: bank, timeLimit: multi.timeLimit, hostName: multi.hostName });
+      const room = await multiRequest('/api/create', { questions: bank, timeLimit: multi.timeLimit, hostName: multi.hostName, hostAvatar: multi.hostAvatar });
       Object.assign(multi, { role: 'host', pin: room.pin, token: room.token, bankSize: room.bankSize, shareUrl: `${location.origin}/?join=${room.pin}`, renderedQuestion: null });
       multiSaveSession();
       history.replaceState({}, '', `/?host=${room.pin}`);
       $('#multi-share-url').value = multi.shareUrl;
+      $('#multi-join-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(multi.shareUrl)}`;
       multiStartPolling();
     } catch (error) { multiSetMessage(error.message); }
     finally { $('#multi-setup-create').disabled = false; }
@@ -4568,6 +4652,11 @@ Alice,85
   const multiBeginHostSetup = () => {
     multiSetMessage('');
     $('#multi-host-name').value = multi.hostName || '';
+    renderAvatarPicker($('#host-avatar-picker'), multi.hostAvatar, (avatar) => {
+      multi.hostAvatar = avatar; $('#host-avatar-preview').textContent = avatar;
+      try { localStorage.setItem('quiz:host-avatar', avatar); } catch (error) { /* stockage indisponible */ }
+    });
+    $('#host-avatar-preview').textContent = multi.hostAvatar;
     showScreen('hostProfile').then(() => $('#multi-host-name').focus());
   };
   const multiJoin = async (event) => {
@@ -4598,6 +4687,14 @@ Alice,85
     multiSetMessage(''); showScreen('home');
   };
   const initMultiplayer = () => {
+    multi.hostAvatar = localStorage.getItem('quiz:host-avatar') || '🧠';
+    const playerAvatar = $('#multi-avatar');
+    const savedAvatar = localStorage.getItem('quiz:avatar');
+    if (savedAvatar && [...playerAvatar.options].some((option) => option.value === savedAvatar)) playerAvatar.value = savedAvatar;
+    renderAvatarPicker($('#multi-avatar-picker'), playerAvatar.value, (avatar) => {
+      playerAvatar.value = avatar;
+      try { localStorage.setItem('quiz:avatar', avatar); } catch (error) { /* stockage indisponible */ }
+    });
     $('#multi-create').addEventListener('click', multiBeginHostSetup);
     $('#multi-profile-back').addEventListener('click', () => showScreen('home'));
     $('#multi-options-back').addEventListener('click', () => showScreen('hostProfile'));

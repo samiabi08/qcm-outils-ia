@@ -61,7 +61,7 @@ function publicState(room, token) {
   const answerCounts = question ? question.options.map((_, optionIndex) => [...room.players.values()].filter((p) => p.questionId === question.id && p.answer === optionIndex).length) : [];
   const leaderboard = [...room.players.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'fr')).map((p, index) => ({ name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, place: index + 1, connected: p.connected }));
   return {
-    role: isHost ? 'host' : 'player', pin: room.pin, status: room.status, hostName: room.hostName,
+    role: isHost ? 'host' : 'player', pin: room.pin, status: room.status, hostName: room.hostName, hostAvatar: room.hostAvatar,
     questionIndex: room.index, questionTotal: room.status === 'lobby' ? room.bank.length : room.deck.length, timeLimit: room.timeLimit,
     players: [...room.players.values()].map((p) => ({ name: p.name, avatar: p.avatar, score: p.score, connected: p.connected, answered: Boolean(question && p.questionId === question.id) })),
     onlineCount: [...room.players.values()].filter((p) => p.connected).length,
@@ -118,7 +118,9 @@ const server = http.createServer(async (req, res) => {
       }).filter(Boolean);
       if (!bank.length) return fail(res, 400, 'Aucune question jouable dans les chapitres choisis.');
       const pin = newPin();
-      const room = { pin, hostToken: randomToken(), hostName: cleanName(body.hostName) || 'Animateur', players: new Map(), bank, deck: [], index: -1, status: 'lobby', timeLimit: Math.min(60, Math.max(10, Number(body.timeLimit) || 20)), createdAt: Date.now(), deadline: 0, startedAt: 0 };
+      const allowedAvatars = new Set(['🧠','🚀','🦊','🐼','🐸','🐙','🐝','🦄','🐯','🐧','🐲','🦋','🐨','🦖','🐬','🦉']);
+      const hostAvatar = String(body.hostAvatar || '🧠');
+      const room = { pin, hostToken: randomToken(), hostName: cleanName(body.hostName) || 'Animateur', hostAvatar: allowedAvatars.has(hostAvatar) ? hostAvatar : '🧠', players: new Map(), bank, deck: [], index: -1, status: 'lobby', timeLimit: Math.min(60, Math.max(10, Number(body.timeLimit) || 20)), createdAt: Date.now(), deadline: 0, startedAt: 0 };
       rooms.set(pin, room);
       return send(res, 201, { pin, token: room.hostToken, address: lanAddress(), port: PORT, bankSize: bank.length });
     }
