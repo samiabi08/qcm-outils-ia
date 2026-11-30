@@ -1,10 +1,23 @@
 # Quiz B1 — révisions et parties en direct
 
-Quiz interactif de révision de première année, en HTML, CSS et JavaScript natifs. Aucun paquet ni bibliothèque externe n’est nécessaire.
+Quiz interactif de révision de première année, en HTML, CSS et JavaScript natifs.
 
-## Lancer le quiz sur Windows
+## Jouer avec des amis sur Internet
 
-Installe Node.js, puis double-clique sur `Lancer le quiz.bat`. Le script démarre le serveur et ouvre le quiz dans le navigateur.
+[![Déployer le quiz sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fsamiabi08%2Fqcm-outils-ia)
+
+GitHub garde le code, mais GitHub Pages ne peut pas faire tourner le serveur qui crée les salles. Pour obtenir une adresse de jeu publique :
+
+1. Clique sur **Déployer le quiz sur Render** et connecte Render au dépôt GitHub si le site le demande.
+2. Vérifie le service proposé puis lance le déploiement.
+3. Quand le service est prêt, ouvre son adresse publique en `onrender.com`.
+4. L’animateur crée une salle et partage le code. Les joueurs ouvrent **la même adresse `onrender.com`**, saisissent le code et leur pseudo.
+
+Le fichier `render.yaml` configure le serveur Node et le port fourni par l’hébergeur. Les salles sont gardées en mémoire : elles se ferment si le serveur redémarre. Sur le forfait gratuit de Render, le site peut s’endormir après une période sans visite et le premier chargement suivant peut prendre un moment.
+
+## Lancer sur son ordinateur
+
+Installe Node.js, puis double-clique sur `Lancer le quiz.bat`. Garde la fenêtre noire ouverte pendant la partie. L’animateur et les joueurs doivent être sur le même Wi‑Fi ; ils utilisent l’adresse affichée par le serveur.
 
 Tu peux aussi ouvrir un terminal dans ce dossier et lancer :
 
@@ -12,17 +25,4 @@ Tu peux aussi ouvrir un terminal dans ce dossier et lancer :
 node server.js
 ```
 
-Ouvre ensuite `http://localhost:3000` sur l’ordinateur qui anime la partie. Garde la fenêtre du serveur ouverte pendant le jeu.
-
-## Jouer à plusieurs sur le même Wi‑Fi
-
-1. L’animateur clique sur **Créer une partie**.
-2. Il partage le code ou l’adresse affichée.
-3. Les autres ouvrent cette adresse sur un téléphone ou un ordinateur connecté au même Wi‑Fi, saisissent le code et leur pseudo.
-4. L’animateur lance la partie.
-
-Le serveur gère les salles, réponses, chronomètre, points et classement. Il faut le laisser ouvert pendant toute la partie. Si Windows affiche une demande d’accès au réseau, autorise Node.js sur le réseau privé utilisé.
-
-## Hébergement Internet
-
-Le dépôt GitHub contient les sources, mais GitHub Pages ne peut pas exécuter `server.js`. Pour jouer depuis des réseaux différents, il faut héberger ce serveur Node.js sur un service compatible et partager son adresse publique. Les salles sont gardées en mémoire : elles disparaissent quand le serveur redémarre.
+Puis ouvre `http://localhost:3000` sur l’ordinateur qui anime la partie.

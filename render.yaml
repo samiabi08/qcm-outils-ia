@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: quiz-b1-multijoueur
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/info
+    autoDeployTrigger: off

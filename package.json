@@ -1,0 +1,12 @@
+{
+  "name": "quiz-b1-multijoueur",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quiz B1 avec salles multijoueurs en direct",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
