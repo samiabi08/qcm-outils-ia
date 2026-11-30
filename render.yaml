@@ -1,10 +1,10 @@
 services:
   - type: web
-    name: quiz-b1-multijoueur
+    name: cortex-club-b1
     runtime: node
     plan: free
     region: frankfurt
     buildCommand: npm install --omit=dev
     startCommand: npm start
     healthCheckPath: /api/info
-    autoDeployTrigger: off
+    autoDeployTrigger: 'off'

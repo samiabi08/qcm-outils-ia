@@ -1,6 +1,6 @@
-# Quiz B1 — révisions et parties en direct
+# CORTEX CLUB — le terrain de jeu du B1
 
-Quiz interactif de révision de première année, en HTML, CSS et JavaScript natifs.
+Un quiz de révision pour les capsules de B1 informatique, cybersécurité et IA-data. Style, logo et illustrations sont intégrés au HTML : aucune bibliothèque externe n’est nécessaire.
 
 ## Jouer avec des amis sur Internet
 
