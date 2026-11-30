@@ -1958,10 +1958,32 @@
     .multi-setup-card .multi-share-hint { max-width:48ch; margin:0; line-height:1.65; text-align:left; }
     .host-avatar-preview { display:grid; place-items:center; width:118px; height:118px; margin:22px 0 24px; border:1px solid rgba(201,243,108,.32); border-radius:34px; background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25),transparent 42%),linear-gradient(145deg,rgba(82,216,194,.27),rgba(201,243,108,.13)); box-shadow:inset 0 1px rgba(255,255,255,.26),0 20px 40px rgba(0,0,0,.25); font-size:4rem; transform:perspective(500px) rotateY(-9deg) rotateX(6deg); animation:cc-float 4s ease-in-out infinite; }
     .host-avatar-choice { margin-top:24px; color:var(--muted); font-size:.84rem; font-weight:700; }
-    .avatar-picker { display:flex; flex-wrap:wrap; gap:9px; margin-top:10px; }
-    .avatar-choice { display:grid; place-items:center; width:48px; height:48px; padding:0; border:1px solid var(--border); border-radius:15px; background:var(--surface); font-size:1.55rem; cursor:pointer; transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s; }
-    .avatar-choice:hover { transform:translateY(-4px) rotate(-3deg); border-color:var(--accent-2); box-shadow:0 9px 18px rgba(0,0,0,.2); }
-    .avatar-choice[aria-pressed="true"] { border-color:var(--accent); background:color-mix(in srgb,var(--accent) 16%,var(--card)); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),0 8px 20px rgba(0,0,0,.2); transform:translateY(-2px) scale(1.06); }
+    .avatar-picker { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .multi-avatar-label .avatar-picker { grid-template-columns:repeat(4,minmax(0,1fr)); max-height:268px; overflow:auto; padding:7px 4px; scrollbar-color:var(--accent-2) transparent; }
+    .avatar-choice { position:relative; display:grid; grid-template-rows:76px auto; place-items:center; gap:4px; min-width:0; min-height:112px; padding:8px 5px 9px; overflow:hidden; border:1px solid var(--border); border-radius:18px; background:linear-gradient(145deg,color-mix(in srgb,var(--card-solid) 94%,white 6%),color-mix(in srgb,var(--card-solid) 84%,var(--accent-2) 5%)); color:var(--text); font:700 .69rem/1.1 var(--font); cursor:pointer; box-shadow:0 4px 0 color-mix(in srgb,var(--text) 10%,transparent),0 9px 16px rgba(0,0,0,.12); transition:transform .22s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,box-shadow .2s; }
+    .avatar-choice::after { content:""; position:absolute; inset:-36% 28% 58%; border-radius:50%; background:rgba(255,255,255,.1); filter:blur(10px); pointer-events:none; }
+    .avatar-choice:hover { transform:translateY(-4px) rotateX(4deg); border-color:var(--accent-2); box-shadow:0 7px 0 color-mix(in srgb,var(--accent-2) 30%,var(--border)),0 15px 24px rgba(0,0,0,.2); }
+    .avatar-choice:focus-visible { outline:3px solid var(--accent-2); outline-offset:3px; }
+    .avatar-choice[aria-pressed="true"] { border-color:var(--accent); background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 17%,var(--card)),color-mix(in srgb,var(--accent-2) 13%,var(--card))); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent),0 6px 0 color-mix(in srgb,var(--accent) 38%,var(--border)),0 14px 24px rgba(0,0,0,.2); transform:translateY(-3px); }
+    .mascot-svg { display:block; width:78px; height:84px; overflow:visible; filter:drop-shadow(0 5px 5px rgba(0,0,0,.16)); }
+    .mascot-svg--preview { width:126px; height:136px; }
+    .mascot-svg--hero { width:154px; height:166px; }
+    .mascot-svg--waiting { width:132px; height:142px; }
+    .mascot-badge { display:inline-grid; flex:0 0 auto; place-items:center; width:47px; height:47px; border:1px solid var(--border); border-radius:15px; background:linear-gradient(145deg,var(--surface-hover),var(--surface)); }
+    .mascot-badge .mascot-svg { width:42px; height:44px; }
+    .mascot-badge--tiny { width:34px; height:34px; border-radius:11px; }
+    .mascot-badge--tiny .mascot-svg { width:31px; height:32px; }
+    .mascot-badge--podium { width:70px; height:70px; margin:0 auto 7px; border-radius:22px; }
+    .mascot-badge--podium .mascot-svg { width:65px; height:66px; }
+    .mascot-svg--hero { animation:mascot-hero-float 4.8s ease-in-out infinite; }
+    .multi-player-chip__identity { overflow:hidden; max-width:130px; text-overflow:ellipsis; white-space:nowrap; }
+    .multi-player-chip__status { margin-left:2px; color:var(--accent-2); font:800 .53rem var(--mono); letter-spacing:.08em; }
+    .multi-board-row__name { display:flex; align-items:center; gap:9px; min-width:0; }
+    .multi-board-row__name>span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .multi-podium-name { display:grid; justify-items:center; gap:2px; }
+    .multi-wait-icon { display:grid; place-items:center; width:154px; height:154px; margin:0 auto 14px; border:1px solid var(--border); border-radius:44px; background:linear-gradient(145deg,var(--surface-hover),var(--surface)); box-shadow:0 18px 34px rgba(0,0,0,.18); }
+    .host-self__avatar { display:grid; place-items:center; width:54px; height:54px; }
+    .host-self__avatar .mascot-svg { width:50px; height:50px; }
     .avatar-picker__value { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%)!important; }
     .multi-host-name-field { max-width:520px; margin:28px 0 0; }
     .multi-host-name-field input { min-height:58px; border-radius:14px; font-size:1.1rem; }
@@ -1998,6 +2020,42 @@
     @media(max-width:760px) { .multi-entry::before { right:8%; top:10%; } .lobby-hero { grid-template-columns:1fr; } .lobby-qr-wrap { width:min(100%,230px); justify-self:center; transform:none; } .lobby-hero .multi-share { flex-direction:column; } .multi-setup-card { border-radius:23px; } .setup-progress { margin-bottom:30px; } }
     @media(max-width:430px) { .multi-join-form { padding:12px; } .avatar-choice { width:43px; height:43px; } .multi-setup-card { padding:22px 17px; } .setup-progress { gap:7px; } .setup-progress span { gap:4px; } .setup-progress small { font-size:.65rem; } }
     @media(prefers-reduced-motion:reduce) { .host-avatar-preview,.multi-entry::before,.live-pill i { animation:none!important; } .avatar-choice,.lobby-qr-wrap { transition:none!important; } }
+    /* Mascottes illustrées, profondeur et finitions communes */
+    .host-avatar-preview { width:148px; height:148px; border-radius:42px; }
+    .mascot-svg--preview { width:126px; height:136px; }
+    .multi-avatar-label .avatar-picker { grid-template-columns:repeat(4,minmax(0,1fr)); max-height:268px; overflow:auto; padding:7px 4px; scrollbar-color:var(--accent-2) transparent; }
+    #host-avatar-picker { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .avatar-choice { position:relative; display:grid; grid-template-rows:76px auto; place-items:center; gap:4px; min-width:0; min-height:112px; padding:8px 5px 9px; overflow:hidden; border-radius:18px; background:linear-gradient(145deg,color-mix(in srgb,var(--card-solid) 94%,white 6%),color-mix(in srgb,var(--card-solid) 84%,var(--accent-2) 5%)); color:var(--text); font:700 .69rem/1.1 var(--font); box-shadow:0 4px 0 color-mix(in srgb,var(--text) 10%,transparent),0 9px 16px rgba(0,0,0,.12); }
+    .avatar-choice::after { content:""; position:absolute; inset:-36% 28% 58%; border-radius:50%; background:rgba(255,255,255,.1); filter:blur(10px); pointer-events:none; }
+    .avatar-choice:hover { transform:translateY(-4px) rotateX(4deg); box-shadow:0 7px 0 color-mix(in srgb,var(--accent-2) 30%,var(--border)),0 15px 24px rgba(0,0,0,.2); }
+    .avatar-choice:focus-visible { outline:3px solid var(--accent-2); outline-offset:3px; }
+    .avatar-choice[aria-pressed="true"] { border-color:var(--accent); background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 17%,var(--card)),color-mix(in srgb,var(--accent-2) 13%,var(--card))); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent),0 6px 0 color-mix(in srgb,var(--accent) 38%,var(--border)),0 14px 24px rgba(0,0,0,.2); transform:translateY(-3px); }
+    .mascot-svg { display:block; width:78px; height:84px; overflow:visible; filter:drop-shadow(0 5px 5px rgba(0,0,0,.16)); }
+    .mascot-svg--preview { width:126px; height:136px; }
+    .mascot-svg--hero { width:154px; height:166px; animation:mascot-hero-float 4.8s ease-in-out infinite; }
+    .mascot-svg--waiting { width:132px; height:142px; }
+    .mascot-badge { display:inline-grid; flex:0 0 auto; place-items:center; width:47px; height:47px; border:1px solid var(--border); border-radius:15px; background:linear-gradient(145deg,var(--surface-hover),var(--surface)); }
+    .mascot-badge .mascot-svg { width:42px; height:44px; }
+    .mascot-badge--tiny { width:34px; height:34px; border-radius:11px; }
+    .mascot-badge--tiny .mascot-svg { width:31px; height:32px; }
+    .mascot-badge--podium { width:70px; height:70px; margin:0 auto 7px; border-radius:22px; }
+    .mascot-badge--podium .mascot-svg { width:65px; height:66px; }
+    .multi-player-chip { gap:8px; }
+    .multi-player-chip__identity { overflow:hidden; max-width:130px; text-overflow:ellipsis; white-space:nowrap; }
+    .multi-player-chip__status { color:var(--accent-2); font:800 .53rem var(--mono); letter-spacing:.08em; }
+    .multi-board-row__name { display:flex; align-items:center; gap:9px; min-width:0; }
+    .multi-board-row__name>span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .multi-podium-name { display:grid; justify-items:center; gap:2px; }
+    .multi-wait-icon { display:grid; place-items:center; width:154px; height:154px; margin:0 auto 14px; border:1px solid var(--border); border-radius:44px; background:linear-gradient(145deg,var(--surface-hover),var(--surface)); box-shadow:0 18px 34px rgba(0,0,0,.18); }
+    .host-self__avatar { display:grid; place-items:center; width:54px; height:54px; }
+    .host-self__avatar .mascot-svg { width:50px; height:50px; }
+    .multi-feature-pills { display:flex; flex-wrap:wrap; gap:7px; margin-top:20px; }
+    .multi-feature-pills span { padding:7px 10px; border:1px solid var(--border); border-radius:99px; background:rgba(255,255,255,.035); color:var(--muted); font:700 .62rem var(--mono); }
+    .hero-art__mascot { position:absolute; z-index:4; left:53%; top:54%; display:grid; place-items:center; width:160px; height:176px; transform:translate(-20%,-48%) translateZ(142px) rotateY(-9deg); pointer-events:none; }
+    @keyframes mascot-hero-float { 0%,100% { translate:0 0; rotate:0deg; } 50% { translate:0 -9px; rotate:2deg; } }
+    @media(max-width:760px) { .multi-avatar-label .avatar-picker { grid-template-columns:repeat(3,minmax(0,1fr)); max-height:360px; } #host-avatar-picker { grid-template-columns:repeat(4,minmax(0,1fr)); } .hero-art__mascot { left:58%; top:55%; transform:translate(-20%,-46%) translateZ(142px) scale(.84); } }
+    @media(max-width:430px) { .multi-avatar-label .avatar-picker,#host-avatar-picker { grid-template-columns:repeat(3,minmax(0,1fr)); } .avatar-choice { min-height:105px; grid-template-rows:70px auto; } .mascot-svg { width:70px; height:76px; } .mascot-svg--preview { width:116px; height:126px; } .hero-art__mascot { left:54%; top:54%; transform:translate(-14%,-44%) translateZ(142px) scale(.68); } }
+    @media(prefers-reduced-motion:reduce) { .mascot-svg--hero { animation:none!important; } }
 </style>
 </head>
 <body>
@@ -2079,6 +2137,7 @@
             <div class="hero-art__face hero-art__face--front"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 35.5 12.4v15.2L20 36.5 4.5 27.6V12.4L20 3.5Z" stroke="currentColor" stroke-width="2.5"/><path d="M20 3.5v16.6m0 0L35.5 12.4M20 20.1 4.5 12.4M20 20.1v16.4" stroke="currentColor" stroke-width="2.5"/></svg><strong>CC</strong><small>THINK / PLAY</small></div>
             <div class="hero-art__face hero-art__face--side"></div><div class="hero-art__face hero-art__face--back"></div><div class="hero-art__face hero-art__face--left"></div><div class="hero-art__face hero-art__face--top"></div><div class="hero-art__face hero-art__face--bottom"></div>
           </div>
+          <div class="hero-art__mascot" id="hero-mascot"></div>
           <div class="hero-art__tile hero-art__tile--algo"><span>MODULE 01</span><strong>ALGORITHMES</strong></div>
           <div class="hero-art__tile hero-art__tile--cyber"><span>MODULE 08</span><strong>APIs &amp; GO</strong></div>
           <div class="hero-art__chip">&lt;/&gt;</div>
@@ -2149,13 +2208,13 @@
       </div>
 
       <section class="card multi-entry" id="multiplayer" aria-labelledby="multi-entry-title">
-        <div class="multi-entry__copy"><span class="multi-kicker">PARTIE EN DIRECT</span><h2 id="multi-entry-title">Joue avec ta classe</h2><p>Crée une salle, partage le code et réponds en même temps que les autres joueurs.</p></div>
+        <div class="multi-entry__copy"><span class="multi-kicker">PARTIE EN DIRECT · JUSQU’À 60 JOUEURS</span><h2 id="multi-entry-title">Fais de la révision un vrai match.</h2><p>Choisis ton personnage, ouvre un salon en quelques secondes et défie tes amis question après question.</p><div class="multi-feature-pills"><span>12 mascottes illustrées</span><span>QR de connexion</span><span>Classement en direct</span></div></div>
         <div class="multi-entry__actions">
           <button type="button" class="button" id="multi-create">Créer une partie</button>
           <form id="multi-join-form" class="multi-join-form">
             <label><span>Code de la salle</span><input id="multi-pin-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required></label>
             <label><span>Ton pseudo</span><input id="multi-name-input" maxlength="18" autocomplete="nickname" placeholder="Ex. Alex" required></label>
-            <div class="multi-avatar-label"><span>Choisis ton personnage</span><div class="avatar-picker" id="multi-avatar-picker" role="group" aria-label="Choix du personnage"></div><select id="multi-avatar" class="avatar-picker__value" tabindex="-1" aria-hidden="true"><option>🧠</option><option>🚀</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐙</option><option>🐝</option><option>🦄</option><option>🐯</option><option>🐧</option><option>🐲</option><option>🦋</option><option>🐨</option><option>🦖</option><option>🐬</option><option>🦉</option></select></div>
+            <div class="multi-avatar-label"><span>Choisis ton personnage</span><div class="avatar-picker" id="multi-avatar-picker" role="group" aria-label="Choix du personnage"></div><select id="multi-avatar" class="avatar-picker__value" tabindex="-1" aria-hidden="true"><option value="fox">Nova · renard</option><option value="panda">Pipo · panda</option><option value="frog">Moss · grenouille</option><option value="owl">Luma · hibou</option><option value="robot">Pixel · robot</option><option value="dragon">Zig · dragon</option><option value="bee">Buzzy · abeille</option><option value="octopus">Bloop · pieuvre</option><option value="penguin">Pogo · pingouin</option><option value="turtle">Shelly · tortue</option><option value="cat">Mimi · chat</option><option value="astronaut">Orbit · astronaute</option></select></div>
             <button type="submit" class="button button--ghost">Rejoindre</button>
           </form>
           <p class="multi-message" id="multi-entry-message" role="status" aria-live="polite">Saisis le code reçu et ton pseudo. Pour jouer à distance, tout le monde doit ouvrir la même adresse publique du quiz.</p>
@@ -2334,7 +2393,7 @@
         <button type="button" class="text-button" id="multi-profile-back">← Retour</button>
         <div class="setup-progress"><span class="is-current">01 <small>Profil</small></span><i></i><span>02 <small>Réglages</small></span><i></i><span>03 <small>Salon</small></span></div>
         <p class="multi-kicker">TON ESPACE DE JEU</p>
-        <div class="host-avatar-preview" id="host-avatar-preview" aria-hidden="true">🧠</div>
+        <div class="host-avatar-preview" id="host-avatar-preview" aria-hidden="true"></div>
         <h1 id="multi-profile-title">On joue sous quel nom ?</h1>
         <p class="multi-share-hint">Crée ton profil d’animateur, puis prépare une partie à ton image.</p>
         <label class="multi-host-name-field"><span>Ton pseudo</span><input id="multi-host-name" maxlength="18" autocomplete="nickname" placeholder="Ex. Alex" required></label>
@@ -2393,7 +2452,7 @@
     <section class="screen" id="screen-player" hidden aria-labelledby="multi-player-title">
       <div class="card multi-room multi-player-room">
         <div class="multi-room__top"><div><span class="multi-kicker">CODE <strong id="multi-player-room-code"></strong></span><h1 id="multi-player-title">Partie en direct</h1></div><button type="button" class="button button--ghost" id="multi-player-leave">Quitter</button></div>
-        <div id="multi-player-wait" class="multi-panel"><div class="multi-wait-icon" id="multi-player-avatar">🧠</div><h2>Tu es dans la salle, <span id="multi-player-name"></span> !</h2><p>L’animateur va bientôt lancer la partie.</p><div class="multi-wait-pulse"></div><p id="multi-player-wait-count"></p></div>
+        <div id="multi-player-wait" class="multi-panel"><div class="multi-wait-icon" id="multi-player-avatar"></div><h2>Tu es dans la salle, <span id="multi-player-name"></span> !</h2><p>L’animateur va bientôt lancer la partie.</p><div class="multi-wait-pulse"></div><p id="multi-player-wait-count"></p></div>
         <div id="multi-player-live" class="multi-panel" hidden><div class="multi-room__top"><span class="multi-progress" id="multi-player-progress"></span><span class="multi-clock" id="multi-player-clock">20</span></div><p class="multi-label" id="multi-player-chapter"></p><h2 class="multi-question" id="multi-player-question"></h2><div class="multi-player-options" id="multi-player-options"></div><p id="multi-player-answer-status" class="multi-answer-count" aria-live="polite"></p></div>
         <div id="multi-player-reveal" class="multi-panel" hidden><div class="multi-result-mark" id="multi-player-result"></div><h2>La bonne réponse</h2><p class="multi-correct-answer" id="multi-player-correct"></p><p class="multi-player-points" id="multi-player-points"></p><p class="multi-explanation" id="multi-player-explanation"></p><h3>Classement</h3><div id="multi-player-board"></div><p class="multi-wait-note">En attente de la question suivante…</p></div>
         <div id="multi-player-finish" class="multi-panel" hidden><p class="multi-kicker">PARTIE TERMINÉE</p><h2>Le podium</h2><div id="multi-player-podium" class="multi-podium"></div><button type="button" class="button button--ghost" id="multi-player-home">Retour à l’accueil</button></div>
@@ -4432,7 +4491,7 @@ Alice,85
   /* =========================================================
      15. Partie multijoueur en direct
      ========================================================= */
-  const multi = { role: null, pin: null, token: null, hostName: '', hostAvatar: '🧠', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
+  const multi = { role: null, pin: null, token: null, hostName: '', hostAvatar: 'fox', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
   const MULTI_SYMBOLS = ['◆', '●', '▲', '■', '✦', '⬟'];
   const MULTI_COLORS = ['#b94d42', '#337ca0', '#b18629', '#577747'];
   const multiSessionKey = 'quiz:multi-session';
@@ -4461,18 +4520,41 @@ Alice,85
   };
   const multiEndpoint = (action) => `/api/rooms/${multi.pin}/${action}`;
   const multiTokenUrl = (action) => `${multiEndpoint(action)}?token=${encodeURIComponent(multi.token)}`;
+  const AVATARS = {
+    fox: { name:'Nova le renard', colors:['#ffad62','#ed704d','#8d3d37'], head:'M20 45 15 12 42 27 Q60 17 78 27 L105 12 100 48 Q106 68 91 81 Q60 101 29 81 Q14 67 20 45Z', ears:'<path d="m19 43-3-24 20 17m47-1 21-16-3 26" fill="#f7bd79" stroke="#a84f43" stroke-width="4" stroke-linejoin="round"/>', body:'M27 111 Q29 83 60 81 Q91 83 93 111 L88 121 H32Z', details:'<path d="M24 55q13-10 25 0-3 15-13 15t-12-15m23 0q13-10 25 0-3 15-13 15t-12-15" fill="#713d42"/><ellipse cx="39" cy="58" rx="3.5" ry="5" fill="#fff"/><ellipse cx="65" cy="58" rx="3.5" ry="5" fill="#fff"/><ellipse cx="40" cy="59" rx="1.7" ry="3" fill="#202b36"/><ellipse cx="66" cy="59" rx="1.7" ry="3" fill="#202b36"/><path d="M44 76q16 14 32 0-6 18-16 18T44 76Z" fill="#fff0d8"/><path d="m55 75 5-4 5 4-5 4Z" fill="#713d42"/><path d="M43 87q17 9 34 0v26H43Z" fill="#fff0d8"/>', accent:'#ffe5a8' },
+    panda: { name:'Pipo le panda', colors:['#eff4ee','#bdced0','#445b61'], head:'M19 53 Q17 23 42 21 Q60 11 78 21 Q103 23 101 53 Q104 82 60 91 Q16 82 19 53Z', ears:'<circle cx="28" cy="29" r="15" fill="#34484e"/><circle cx="92" cy="29" r="15" fill="#34484e"/><circle cx="28" cy="29" r="7" fill="#ee9b91"/><circle cx="92" cy="29" r="7" fill="#ee9b91"/>', body:'M26 115 Q29 83 60 81 Q91 83 94 115 L87 123 H33Z', details:'<ellipse cx="42" cy="54" rx="12" ry="16" transform="rotate(28 42 54)" fill="#34484e"/><ellipse cx="78" cy="54" rx="12" ry="16" transform="rotate(-28 78 54)" fill="#34484e"/><ellipse cx="46" cy="56" rx="3.5" ry="5" fill="#fff"/><ellipse cx="74" cy="56" rx="3.5" ry="5" fill="#fff"/><circle cx="47" cy="57" r="1.8" fill="#263b40"/><circle cx="73" cy="57" r="1.8" fill="#263b40"/><ellipse cx="60" cy="70" rx="15" ry="12" fill="#fff"/><path d="m56 68 4-4 4 4-4 4Z" fill="#34484e"/><path d="M54 78q6 5 12 0" fill="none" stroke="#34484e" stroke-width="2.5" stroke-linecap="round"/><path d="M42 91q18-9 36 0v24H42Z" fill="#fff"/>', accent:'#65d9c4' },
+    frog: { name:'Moss la grenouille', colors:['#8de18b','#45b974','#246c65'], head:'M16 53 Q17 29 38 29 Q60 19 82 29 Q103 29 104 53 Q102 83 60 88 Q18 83 16 53Z', ears:'<path d="M25 48Q19 16 39 20Q54 22 50 47m20 0Q66 22 81 20Q101 16 95 48" fill="#75d879" stroke="#317f69" stroke-width="4"/><circle cx="38" cy="29" r="5" fill="#f5f8df"/><circle cx="82" cy="29" r="5" fill="#f5f8df"/>', body:'M26 114 Q26 85 60 82 Q94 85 94 114 L84 123 H36Z', details:'<ellipse cx="39" cy="48" rx="12" ry="15" fill="#f6f8e6"/><ellipse cx="81" cy="48" rx="12" ry="15" fill="#f6f8e6"/><ellipse cx="40" cy="50" rx="4" ry="7" fill="#263b38"/><ellipse cx="80" cy="50" rx="4" ry="7" fill="#263b38"/><circle cx="41" cy="48" r="1.5" fill="#fff"/><circle cx="81" cy="48" r="1.5" fill="#fff"/><path d="M39 69Q60 91 81 69Q79 84 60 85Q41 84 39 69Z" fill="#f5f5d8"/><path d="M43 73q17 14 34 0" fill="none" stroke="#285c4d" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="65" r="3" fill="#54ba73"/><circle cx="92" cy="65" r="3" fill="#54ba73"/><path d="M42 93q18-10 36 0v22H42Z" fill="#c7f1a0"/>', accent:'#cfffa5' },
+    owl: { name:'Luma le hibou', colors:['#d49b66','#a96c56','#604553'], head:'M17 52 Q17 23 42 23 Q60 14 78 23 Q103 23 103 52 Q102 82 60 89 Q18 82 17 52Z', ears:'<path d="m20 41-4-22 24 16m60 6 4-22-24 16" fill="#b87b60" stroke="#744f59" stroke-width="4" stroke-linejoin="round"/>', body:'M23 117 Q24 82 60 80 Q96 82 97 117 L87 123 H33Z', details:'<ellipse cx="42" cy="55" rx="19" ry="22" fill="#f2dfb6"/><ellipse cx="78" cy="55" rx="19" ry="22" fill="#f2dfb6"/><circle cx="43" cy="55" r="8" fill="#fff"/><circle cx="77" cy="55" r="8" fill="#fff"/><circle cx="44" cy="56" r="4" fill="#30404d"/><circle cx="76" cy="56" r="4" fill="#30404d"/><circle cx="45" cy="54" r="1.5" fill="#fff"/><circle cx="77" cy="54" r="1.5" fill="#fff"/><path d="m55 66 5-7 5 7-5 7Z" fill="#f4b64e"/><path d="M40 93q20-13 40 0v24H40Z" fill="#f1dba9"/><path d="M31 46q10-8 20 0m18 0q10-8 20 0" fill="none" stroke="#765057" stroke-width="4" stroke-linecap="round"/>', accent:'#f6d996' },
+    robot: { name:'Pixel le robot', colors:['#8fd9dc','#55aeb9','#346c84'], head:'M28 28 Q28 18 40 18 H80 Q92 18 92 30 V70 Q92 82 80 82 H40 Q28 82 28 70Z', ears:'<path d="M60 18V8" stroke="#5ca9b7" stroke-width="5"/><circle cx="60" cy="7" r="6" fill="#ff9b69" stroke="#356e7e" stroke-width="2"/><rect x="18" y="42" width="10" height="21" rx="5" fill="#ef9b70"/><rect x="92" y="42" width="10" height="21" rx="5" fill="#ef9b70"/>', body:'M31 115V94Q31 84 42 84H78Q89 84 89 94V118H31Z', details:'<rect x="36" y="34" width="48" height="27" rx="10" fill="#294b61"/><ellipse cx="48" cy="47" rx="4" ry="6" fill="#c7ff9b"/><ellipse cx="72" cy="47" rx="4" ry="6" fill="#c7ff9b"/><circle cx="49" cy="46" r="1.5" fill="#fff"/><circle cx="73" cy="46" r="1.5" fill="#fff"/><path d="M49 70h22" stroke="#356e7e" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="96" r="3" fill="#ff9b69"/><circle cx="60" cy="96" r="3" fill="#c7ff9b"/><circle cx="79" cy="96" r="3" fill="#ff9b69"/><path d="M44 113v8m32-8v8" stroke="#356e7e" stroke-width="6" stroke-linecap="round"/>', accent:'#c8ff9a' },
+    dragon: { name:'Zig le dragon', colors:['#9f87e8','#7060bd','#4b477e'], head:'M22 43 15 21 39 30 Q59 18 81 29 L105 19 98 48 Q105 72 83 84 Q59 96 35 82 Q16 68 22 43Z', ears:'<path d="M27 40 19 14 43 31m51 8 8-25-24 19" fill="#f1bd62" stroke="#584e8d" stroke-width="4" stroke-linejoin="round"/><path d="M34 31 39 13 50 29m37 0 11-16 4 20" fill="#e9a75b" stroke="#584e8d" stroke-width="3"/>', body:'M27 116Q29 84 60 82Q91 84 93 116L85 123H35Z', details:'<path d="M27 85 11 74Q16 92 31 99m62-14 16-11Q104 92 89 99" fill="#7a69ca" stroke="#504a86" stroke-width="3"/><ellipse cx="43" cy="54" rx="5" ry="7" fill="#fff4cb"/><ellipse cx="75" cy="54" rx="5" ry="7" fill="#fff4cb"/><ellipse cx="44" cy="55" rx="2" ry="4" fill="#343451"/><ellipse cx="76" cy="55" rx="2" ry="4" fill="#343451"/><path d="M48 72q12 8 24 0" fill="none" stroke="#4b477e" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="38" r="2.4" fill="#f4d376"/><circle cx="64" cy="35" r="2.4" fill="#f4d376"/><circle cx="74" cy="39" r="2.4" fill="#f4d376"/><path d="M44 93q16-8 32 0v23H44Z" fill="#c8baf4"/>', accent:'#ffd477' },
+    bee: { name:'Buzzy l’abeille', colors:['#ffd76e','#f6a73e','#72533b'], head:'M25 42Q27 22 60 21Q93 22 95 42V67Q92 86 60 87Q28 86 25 67Z', ears:'<path d="M40 26Q28 4 19 19m61 7Q92 4 101 19" fill="none" stroke="#694e3f" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="#694e3f"/><circle cx="102" cy="18" r="4" fill="#694e3f"/><ellipse cx="30" cy="55" rx="18" ry="13" fill="#d8f4f4" stroke="#8abcc2" stroke-width="3"/><ellipse cx="90" cy="55" rx="18" ry="13" fill="#d8f4f4" stroke="#8abcc2" stroke-width="3"/>', body:'M34 113Q34 82 60 78Q86 82 86 113L78 122H42Z', details:'<path d="M28 55Q30 30 60 29Q90 30 92 55V67Q89 83 60 84Q31 83 28 67Z" fill="#ffd76e"/><path d="M30 55h60M32 69h56" stroke="#4e4a42" stroke-width="9"/><ellipse cx="47" cy="49" rx="4" ry="6" fill="#fff"/><ellipse cx="73" cy="49" rx="4" ry="6" fill="#fff"/><circle cx="48" cy="50" r="2" fill="#304047"/><circle cx="74" cy="50" r="2" fill="#304047"/><path d="M52 61q8 7 16 0" fill="none" stroke="#714739" stroke-width="2.5" stroke-linecap="round"/><path d="m52 99 8 6 8-6" fill="none" stroke="#e9805b" stroke-width="4"/>', accent:'#fff2ad' },
+    octopus: { name:'Bloop la pieuvre', colors:['#f18cae','#d85e9a','#843f79'], head:'M23 52Q20 19 60 17Q100 19 97 52V69Q93 83 60 83Q27 83 23 69Z', ears:'<path d="M32 75q-15 5-8 25m22-17q-11 17 1 25m14-23q-5 18 9 24m7-27q3 18 18 18m-1-28q16 10 8 23" fill="none" stroke="#d85e9a" stroke-width="10" stroke-linecap="round"/>', body:'<path d="M27 112Q29 82 60 81Q91 82 93 112L83 121H37Z" fill="#f18cae"/>', details:'<ellipse cx="44" cy="49" rx="9" ry="13" fill="#fff"/><ellipse cx="76" cy="49" rx="9" ry="13" fill="#fff"/><ellipse cx="45" cy="51" rx="4" ry="7" fill="#3c4160"/><ellipse cx="75" cy="51" rx="4" ry="7" fill="#3c4160"/><circle cx="46" cy="48" r="2" fill="#fff"/><circle cx="76" cy="48" r="2" fill="#fff"/><path d="M51 67q9 8 18 0" fill="none" stroke="#914572" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="62" r="3" fill="#ffb7c8"/><circle cx="88" cy="62" r="3" fill="#ffb7c8"/><path d="M41 92q19-9 38 0v19H41Z" fill="#ffe0c5"/>', accent:'#ffd6e3' },
+    penguin: { name:'Pogo le pingouin', colors:['#607ea7','#405c83','#293d5d'], head:'M23 52Q22 20 60 18Q98 20 97 52V70Q92 88 60 89Q28 88 23 70Z', ears:'<path d="M27 70Q10 77 14 105Q24 111 38 88m55-18q17 7 13 35Q96 111 82 88" fill="#405c83" stroke="#293d5d" stroke-width="3"/>', body:'M25 116Q28 83 60 82Q92 83 95 116L86 123H34Z', details:'<path d="M34 59Q34 35 60 35Q86 35 86 59V81Q60 99 34 81Z" fill="#fff4df"/><ellipse cx="48" cy="52" rx="4" ry="6" fill="#293d5d"/><ellipse cx="72" cy="52" rx="4" ry="6" fill="#293d5d"/><circle cx="49" cy="50" r="1.5" fill="#fff"/><circle cx="73" cy="50" r="1.5" fill="#fff"/><path d="m51 64 9-5 9 5-9 8Z" fill="#f7ad4f"/><path d="M44 94q16-10 32 0v16H44Z" fill="#fff4df"/><path d="m45 117 8 4m22-4-8 4" stroke="#f7ad4f" stroke-width="5" stroke-linecap="round"/>', accent:'#ffc86c' },
+    turtle: { name:'Shelly la tortue', colors:['#8dcc79','#55a969','#347b68'], head:'M27 40Q28 22 48 22H74Q94 22 95 42V62Q93 82 61 83Q29 82 27 62Z', ears:'<path d="M27 55Q6 47 14 72Q20 84 34 75m60-20q21-8 13 17Q101 84 87 75" fill="#73bf77" stroke="#377f69" stroke-width="3"/><path d="M39 26Q60 4 81 26" fill="#f4d77e" stroke="#477d65" stroke-width="4"/>', body:'<ellipse cx="60" cy="103" rx="38" ry="22" fill="#bd855d" stroke="#704d53" stroke-width="4"/>', details:'<path d="M31 101q29-31 58 0m-53 8q24-25 48 0m-37-25-5 15m28-15 5 15m-22 7v17" fill="none" stroke="#e2b57c" stroke-width="3"/><ellipse cx="47" cy="49" rx="5" ry="7" fill="#fff"/><ellipse cx="75" cy="49" rx="5" ry="7" fill="#fff"/><circle cx="48" cy="50" r="2" fill="#283e48"/><circle cx="76" cy="50" r="2" fill="#283e48"/><path d="M52 64q8 7 16 0" fill="none" stroke="#347b68" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="62" r="3" fill="#f2a3a1"/><circle cx="85" cy="62" r="3" fill="#f2a3a1"/><path d="M38 89 31 98m51-9 7 9" stroke="#72bb75" stroke-width="9" stroke-linecap="round"/>', accent:'#f5da8e' },
+    cat: { name:'Mimi le chat', colors:['#bba0ed','#8e72c7','#594c88'], head:'M18 48 16 15 43 31Q60 22 77 31L104 15 102 51Q99 79 60 87Q21 79 18 48Z', ears:'<path d="m20 45-2-24 20 16m64 8 2-24-20 16" fill="#c9afe9" stroke="#65568d" stroke-width="4"/><path d="m25 38-1-9 9 7m62 2 1-9-9 7" fill="#f6adbd"/>', body:'M28 115Q30 84 60 82Q90 84 92 115L84 123H36Z', details:'<ellipse cx="42" cy="54" rx="5" ry="7" fill="#fff"/><ellipse cx="78" cy="54" rx="5" ry="7" fill="#fff"/><ellipse cx="43" cy="55" rx="2" ry="4" fill="#465d73"/><ellipse cx="77" cy="55" rx="2" ry="4" fill="#465d73"/><path d="m56 66 4-3 4 3-4 4Z" fill="#e68fa4"/><path d="M60 70q-2 8-10 6m10-6q2 8 10 6" fill="none" stroke="#594c88" stroke-width="2.5" stroke-linecap="round"/><path d="M44 68 23 64m21 10-21 4m53-10 21-4m-21 14 21 4" stroke="#f7e6ec" stroke-width="2" stroke-linecap="round"/><path d="M47 33q13 8 26 0" fill="none" stroke="#7664ac" stroke-width="4"/>', accent:'#f8d9ed' },
+    astronaut: { name:'Orbit l’astronaute', colors:['#e5e6f2','#b7c4d8','#536880'], head:'<ellipse cx="60" cy="48" rx="39" ry="37" fill="url(#mascot-astronaut-coat)" stroke="#607487" stroke-width="4"/>', ears:'<path d="M25 86Q60 72 95 86L90 119Q60 132 30 119Z" fill="#e7e8f2" stroke="#607487" stroke-width="4"/><path d="M27 99h-9v15h12m63-15h9v15H90" fill="#c5d0df" stroke="#607487" stroke-width="3"/>', body:'<path d="M34 113V91Q34 84 44 82H76Q86 84 86 91V116H34Z" fill="#e7e8f2" stroke="#607487" stroke-width="3"/>', details:'<ellipse cx="60" cy="49" rx="28" ry="25" fill="#31455f" stroke="#92d9df" stroke-width="4"/><path d="M41 50q8-12 18-10m5 1q10 4 14 12" fill="none" stroke="#72c9d3" stroke-width="3" stroke-linecap="round"/><circle cx="46" cy="95" r="4" fill="#ff986d"/><circle cx="60" cy="95" r="4" fill="#c9f36c"/><circle cx="74" cy="95" r="4" fill="#52d8c2"/><path d="M30 34q7-26 34-29m9 3 4 8-9 2" fill="none" stroke="#f1d681" stroke-width="3" stroke-linecap="round"/>', accent:'#8de3e4' },
+  };
+  const legacyAvatarIds = { '🧠':'robot','🚀':'astronaut','🦊':'fox','🐼':'panda','🐸':'frog','🐙':'octopus','🐝':'bee','🦄':'dragon','🐯':'cat','🐧':'penguin','🐲':'dragon','🦋':'bee','🐨':'panda','🦖':'dragon','🐬':'turtle','🦉':'owl' };
+  const normalizeAvatarId = (value) => AVATARS[value] ? value : legacyAvatarIds[value] || 'fox';
+  const mascotSvg = (value, className = 'mascot-svg') => {
+    const avatar = AVATARS[normalizeAvatarId(value)];
+    const [light, mid, dark] = avatar.colors;
+    return `<svg class="${className}" viewBox="0 0 120 130" role="img" aria-label="${avatar.name}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mascot-${normalizeAvatarId(value)}-coat" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${light}"/><stop offset="1" stop-color="${mid}"/></linearGradient><linearGradient id="mascot-${normalizeAvatarId(value)}-shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".66"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="60" cy="119" rx="33" ry="6" fill="#142320" opacity=".18"/>${avatar.ears || ''}${avatar.body.startsWith('<') ? avatar.body : `<path d="${avatar.body}" fill="url(#mascot-${normalizeAvatarId(value)}-coat)" stroke="${dark}" stroke-width="4" stroke-linejoin="round"/>`}${avatar.head.startsWith('<') ? avatar.head : `<path d="${avatar.head}" fill="url(#mascot-${normalizeAvatarId(value)}-coat)" stroke="${dark}" stroke-width="4" stroke-linejoin="round"/>`}<path d="M30 37Q38 24 54 24" fill="none" stroke="url(#mascot-${normalizeAvatarId(value)}-shine)" stroke-width="4" stroke-linecap="round"/>${avatar.details}<path d="M39 116q-5 4-10 1m52 0q5 4 10 1" fill="none" stroke="${dark}" stroke-width="4" stroke-linecap="round"/></svg>`;
+  };
+  const mascotBadge = (value, extraClass = '') => { const badge = document.createElement('span'); badge.className = `mascot-badge ${extraClass}`.trim(); badge.innerHTML = mascotSvg(value); return badge; };
   const renderAvatarPicker = (container, selected, onSelect) => {
     if (!container) return;
-    const avatars = ['🧠','🚀','🦊','🐼','🐸','🐙','🐝','🦄','🐯','🐧','🐲','🦋','🐨','🦖','🐬','🦉'];
+    const selectedId = normalizeAvatarId(selected);
     container.replaceChildren();
-    avatars.forEach((avatar, index) => {
+    Object.entries(AVATARS).forEach(([avatarId, avatar]) => {
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'avatar-choice'; button.textContent = avatar;
-      button.setAttribute('aria-label', `Personnage ${index + 1} : ${avatar}`);
-      button.setAttribute('aria-pressed', String(avatar === selected));
+      button.type = 'button'; button.className = 'avatar-choice'; button.innerHTML = mascotSvg(avatarId);
+      const name = document.createElement('span'); name.textContent = avatar.name; button.append(name);
+      button.setAttribute('aria-label', avatar.name);
+      button.setAttribute('aria-pressed', String(avatarId === selectedId));
       button.addEventListener('click', () => {
         container.querySelectorAll('.avatar-choice').forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
-        onSelect(avatar);
+        onSelect(avatarId);
       });
       container.append(button);
     });
@@ -4506,9 +4588,12 @@ Alice,85
     container.replaceChildren();
     if (!players.length) { const empty = document.createElement('span'); empty.className = 'multi-empty'; empty.textContent = 'La salle attend ses premiers joueurs…'; container.append(empty); return; }
     players.forEach((player) => {
-      const chip = document.createElement('span');
+      const chip = document.createElement('div');
       chip.className = 'multi-player-chip';
-      chip.textContent = `${player.avatar} ${player.name}${player.connected ? '' : ' · absent'}`;
+      chip.append(mascotBadge(player.avatar, 'mascot-badge--chip'));
+      const identity = document.createElement('span'); identity.className = 'multi-player-chip__identity'; identity.textContent = player.name;
+      const status = document.createElement('small'); status.className = 'multi-player-chip__status'; status.textContent = player.connected ? 'PRÊT' : 'ABSENT';
+      chip.append(identity, status);
       container.append(chip);
     });
   };
@@ -4516,7 +4601,10 @@ Alice,85
     container.replaceChildren();
     players.slice(0, limit).forEach((player) => {
       const row = document.createElement('div'); row.className = 'multi-board-row';
-      const name = document.createElement('span'); name.textContent = `${player.place}. ${player.avatar} ${player.name}`;
+      const name = document.createElement('span'); name.className = 'multi-board-row__name';
+      const place = document.createElement('small'); place.textContent = `${player.place}.`;
+      name.append(place, mascotBadge(player.avatar, 'mascot-badge--tiny'));
+      const playerName = document.createElement('span'); playerName.textContent = player.name; name.append(playerName);
       const score = document.createElement('strong'); score.textContent = `${player.score.toLocaleString('fr-FR')} pts`;
       row.append(name, score); container.append(row);
     });
@@ -4529,7 +4617,9 @@ Alice,85
     podiumOrder.forEach((player) => {
       const item = document.createElement('div'); item.className = 'multi-podium-item';
       const place = document.createElement('span'); place.className = 'multi-podium-place'; place.textContent = ['🥇','🥈','🥉'][player.place - 1] || `${player.place}e`;
-      const name = document.createElement('span'); name.className = 'multi-podium-name'; name.textContent = `${player.avatar} ${player.name}`;
+      const name = document.createElement('span'); name.className = 'multi-podium-name';
+      name.append(mascotBadge(player.avatar, 'mascot-badge--podium'));
+      const playerName = document.createElement('span'); playerName.textContent = player.name; name.append(playerName);
       const score = document.createElement('strong'); score.textContent = `${player.score.toLocaleString('fr-FR')} pts`;
       item.append(place, name, score); container.append(item);
     });
@@ -4560,7 +4650,7 @@ Alice,85
     if (state.role === 'host') {
       if (currentScreen !== 'host') showScreen('host');
       $('#multi-host-creator').textContent = state.hostName || multi.hostName || 'Animateur';
-      $('#multi-host-self').innerHTML = `<span class="host-self__avatar">${escapeHtml(state.hostAvatar || multi.hostAvatar)}</span><span><strong>${escapeHtml(state.hostName || multi.hostName)}</strong><small>Animateur</small></span>`;
+      $('#multi-host-self').innerHTML = `<span class="host-self__avatar">${mascotSvg(state.hostAvatar || multi.hostAvatar)}</span><span><strong>${escapeHtml(state.hostName || multi.hostName)}</strong><small>Animateur</small></span>`;
       $('#multi-host-pin').textContent = state.pin;
       $('#multi-host-player-count').textContent = String(state.onlineCount);
       $('#multi-host-status').textContent = `${state.onlineCount} connecté${state.onlineCount === 1 ? '' : 's'} · ${state.answeredCount} réponse${state.answeredCount === 1 ? '' : 's'}`;
@@ -4598,7 +4688,7 @@ Alice,85
     $('#multi-player-finish').hidden = state.status !== 'finished';
     if (state.player) {
       $('#multi-player-name').textContent = state.player.name;
-      $('#multi-player-avatar').textContent = state.player.avatar;
+      $('#multi-player-avatar').innerHTML = mascotSvg(state.player.avatar, 'mascot-svg mascot-svg--waiting');
       $('#multi-player-wait-count').textContent = `${state.onlineCount} joueur${state.onlineCount === 1 ? '' : 's'} dans la salle`;
     }
     if (state.status === 'question' && state.question) {
@@ -4653,10 +4743,11 @@ Alice,85
     multiSetMessage('');
     $('#multi-host-name').value = multi.hostName || '';
     renderAvatarPicker($('#host-avatar-picker'), multi.hostAvatar, (avatar) => {
-      multi.hostAvatar = avatar; $('#host-avatar-preview').textContent = avatar;
+      multi.hostAvatar = avatar; $('#host-avatar-preview').innerHTML = mascotSvg(avatar, 'mascot-svg mascot-svg--preview');
       try { localStorage.setItem('quiz:host-avatar', avatar); } catch (error) { /* stockage indisponible */ }
     });
-    $('#host-avatar-preview').textContent = multi.hostAvatar;
+    multi.hostAvatar = normalizeAvatarId(multi.hostAvatar);
+    $('#host-avatar-preview').innerHTML = mascotSvg(multi.hostAvatar, 'mascot-svg mascot-svg--preview');
     showScreen('hostProfile').then(() => $('#multi-host-name').focus());
   };
   const multiJoin = async (event) => {
@@ -4687,10 +4778,10 @@ Alice,85
     multiSetMessage(''); showScreen('home');
   };
   const initMultiplayer = () => {
-    multi.hostAvatar = localStorage.getItem('quiz:host-avatar') || '🧠';
+    multi.hostAvatar = normalizeAvatarId(localStorage.getItem('quiz:host-avatar') || 'fox');
     const playerAvatar = $('#multi-avatar');
     const savedAvatar = localStorage.getItem('quiz:avatar');
-    if (savedAvatar && [...playerAvatar.options].some((option) => option.value === savedAvatar)) playerAvatar.value = savedAvatar;
+    playerAvatar.value = normalizeAvatarId(savedAvatar || playerAvatar.value);
     renderAvatarPicker($('#multi-avatar-picker'), playerAvatar.value, (avatar) => {
       playerAvatar.value = avatar;
       try { localStorage.setItem('quiz:avatar', avatar); } catch (error) { /* stockage indisponible */ }
@@ -4736,6 +4827,7 @@ Alice,85
 
   const init = () => {
     $('#stat-total').textContent = QUESTIONS.length;
+    $('#hero-mascot').innerHTML = mascotSvg('fox', 'mascot-svg mascot-svg--hero');
     renderChapters();
     updateSetup();
     applySoundButton();

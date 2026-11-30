@@ -10,6 +10,9 @@ const crypto = require('node:crypto');
 const PORT = Number(process.env.PORT || 3000);
 const ROOT = __dirname;
 const rooms = new Map();
+const AVATAR_IDS = new Set(['fox', 'panda', 'frog', 'owl', 'robot', 'dragon', 'bee', 'octopus', 'penguin', 'turtle', 'cat', 'astronaut']);
+const LEGACY_AVATARS = { '🧠':'robot', '🚀':'astronaut', '🦊':'fox', '🐼':'panda', '🐸':'frog', '🐙':'octopus', '🐝':'bee', '🦄':'dragon', '🐯':'cat', '🐧':'penguin', '🐲':'dragon', '🦋':'bee', '🐨':'panda', '🦖':'dragon', '🐬':'turtle', '🦉':'owl' };
+const normalizeAvatar = (value) => AVATAR_IDS.has(String(value)) ? String(value) : LEGACY_AVATARS[String(value)] || 'fox';
 const randomToken = () => crypto.randomBytes(24).toString('hex');
 const shuffle = (items) => {
   const copy = [...items];
@@ -118,9 +121,7 @@ const server = http.createServer(async (req, res) => {
       }).filter(Boolean);
       if (!bank.length) return fail(res, 400, 'Aucune question jouable dans les chapitres choisis.');
       const pin = newPin();
-      const allowedAvatars = new Set(['🧠','🚀','🦊','🐼','🐸','🐙','🐝','🦄','🐯','🐧','🐲','🦋','🐨','🦖','🐬','🦉']);
-      const hostAvatar = String(body.hostAvatar || '🧠');
-      const room = { pin, hostToken: randomToken(), hostName: cleanName(body.hostName) || 'Animateur', hostAvatar: allowedAvatars.has(hostAvatar) ? hostAvatar : '🧠', players: new Map(), bank, deck: [], index: -1, status: 'lobby', timeLimit: Math.min(60, Math.max(10, Number(body.timeLimit) || 20)), createdAt: Date.now(), deadline: 0, startedAt: 0 };
+      const room = { pin, hostToken: randomToken(), hostName: cleanName(body.hostName) || 'Animateur', hostAvatar: normalizeAvatar(body.hostAvatar), players: new Map(), bank, deck: [], index: -1, status: 'lobby', timeLimit: Math.min(60, Math.max(10, Number(body.timeLimit) || 20)), createdAt: Date.now(), deadline: 0, startedAt: 0 };
       rooms.set(pin, room);
       return send(res, 201, { pin, token: room.hostToken, address: lanAddress(), port: PORT, bankSize: bank.length });
     }
@@ -138,7 +139,7 @@ const server = http.createServer(async (req, res) => {
         if (name.length < 2) return fail(res, 400, 'Choisis un pseudo de 2 à 18 caractères.');
         if ([...room.players.values()].some((p) => p.name.toLocaleLowerCase('fr') === name.toLocaleLowerCase('fr'))) return fail(res, 409, 'Ce pseudo est déjà utilisé dans la salle.');
         const token = randomToken();
-        const player = { token, name, avatar: String(body.avatar || '🧠').slice(0, 8), score: 0, streak: 0, lastSeen: Date.now(), connected: true, questionId: null, answer: null, lastCorrect: null, lastPoints: 0 };
+        const player = { token, name, avatar: normalizeAvatar(body.avatar), score: 0, streak: 0, lastSeen: Date.now(), connected: true, questionId: null, answer: null, lastCorrect: null, lastPoints: 0 };
         room.players.set(token, player);
         return send(res, 201, { token, pin, name });
       }
