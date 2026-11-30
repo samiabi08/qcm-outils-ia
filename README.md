@@ -2,15 +2,17 @@
 
 Quiz interactif de révision de première année, en HTML, CSS et JavaScript natifs. Aucun paquet ni bibliothèque externe n’est nécessaire.
 
-## Lancer le quiz
+## Lancer le quiz sur Windows
 
-Installe Node.js, puis ouvre un terminal dans ce dossier et lance :
+Installe Node.js, puis double-clique sur `Lancer le quiz.bat`. Le script démarre le serveur et ouvre le quiz dans le navigateur.
+
+Tu peux aussi ouvrir un terminal dans ce dossier et lancer :
 
 ```powershell
 node server.js
 ```
 
-Ouvre ensuite `http://localhost:3000` sur l’ordinateur qui anime la partie.
+Ouvre ensuite `http://localhost:3000` sur l’ordinateur qui anime la partie. Garde la fenêtre du serveur ouverte pendant le jeu.
 
 ## Jouer à plusieurs sur le même Wi‑Fi
 

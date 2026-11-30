@@ -1732,6 +1732,12 @@
     .multi-player-points { color:var(--accent); font:800 1.3rem var(--mono); }
     .multi-correct-answer { max-width:600px; margin:12px auto; padding:13px; border:1px solid var(--good); border-radius:6px; background:color-mix(in srgb,var(--good) 12%,var(--card)); font-weight:800; }
     .multi-wait-note { margin-top:20px; color:var(--muted); animation:beacon 1.8s ease-in-out infinite alternate; }
+    .multi-setup-card { max-width:620px; }
+    .multi-setup-card h1 { margin:12px 0; font:700 clamp(2rem,5vw,3rem) Georgia,serif; }
+    .multi-host-name-field { display:grid; gap:8px; margin:22px 0; color:var(--muted); font-weight:700; }
+    .multi-host-name-field input { width:100%; padding:14px; border:1px solid var(--border-strong); border-radius:5px; background:var(--card-solid); color:var(--text); font:700 1.1rem var(--font); }
+    .multi-setup-card > .button { display:flex; margin-top:18px; }
+    #multi-setup-message { max-width:620px; margin:14px auto 0; color:var(--bad); }
     @media(max-width:760px) { .multi-entry { grid-template-columns:1fr; gap:14px; padding:18px; } .multi-join-form { grid-template-columns:1fr 1fr; } .multi-join-form button { grid-column:1/-1; grid-row:auto; } .multi-answer-preview,.multi-player-options { grid-template-columns:1fr; } .multi-results-grid { grid-template-columns:1fr; } .multi-room__top { align-items:flex-start; } }
     @media(max-width:430px) { .multi-host-settings { grid-template-columns:1fr; } .multi-share { flex-direction:column; } .multi-podium-item { padding:12px 4px; font-size:.82rem; } }
 </style>
@@ -1858,7 +1864,7 @@
             <label class="multi-avatar-label"><span>Avatar</span><select id="multi-avatar"><option>🧠</option><option>🚀</option><option>🦊</option><option>🐼</option><option>🐸</option><option>🐙</option><option>🐝</option><option>🦄</option></select></label>
             <button type="submit" class="button button--ghost">Rejoindre</button>
           </form>
-          <p class="multi-message" id="multi-entry-message" role="status" aria-live="polite">Les appareils doivent être connectés au même Wi-Fi.</p>
+          <p class="multi-message" id="multi-entry-message" role="status" aria-live="polite">Pour créer une salle, démarre « Lancer le quiz.bat ». Les joueurs doivent être sur le même Wi-Fi.</p>
         </div>
       </section>
       <div class="home-extras">
@@ -2028,17 +2034,45 @@
         </div>
       </div>
     </section>
+    <!-- ================= MULTIJOUEUR : PROFIL ANIMATEUR ================= -->
+    <section class="screen" id="screen-host-profile" hidden aria-labelledby="multi-profile-title">
+      <div class="card multi-room multi-setup-card">
+        <button type="button" class="text-button" id="multi-profile-back">← Retour</button>
+        <p class="multi-kicker">ÉTAPE 1 SUR 2 · TON PROFIL</p>
+        <h1 id="multi-profile-title">Qui anime la partie ?</h1>
+        <p class="multi-share-hint">Choisis le pseudo qui apparaîtra sur l’écran de la salle.</p>
+        <label class="multi-host-name-field"><span>Ton pseudo</span><input id="multi-host-name" maxlength="18" autocomplete="nickname" placeholder="Ex. Alex" required></label>
+        <p class="multi-message" id="multi-profile-message" role="status" aria-live="polite"></p>
+        <button type="button" class="button button--big" id="multi-profile-continue">Continuer vers les paramètres →</button>
+      </div>
+    </section>
+
+    <!-- ================= MULTIJOUEUR : PARAMÈTRES ================= -->
+    <section class="screen" id="screen-host-options" hidden aria-labelledby="multi-options-title">
+      <div class="card multi-room multi-setup-card">
+        <button type="button" class="text-button" id="multi-options-back">← Modifier le pseudo</button>
+        <p class="multi-kicker">ÉTAPE 2 SUR 2 · PARAMÈTRES</p>
+        <h1 id="multi-options-title">Prépare ta partie</h1>
+        <p class="multi-share-hint">La salle sera créée après validation. Les chapitres sélectionnés sur l’accueil seront utilisés.</p>
+        <div class="multi-host-settings">
+          <label>Nombre de questions<select id="multi-question-count"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="all">Toutes</option></select></label>
+          <label>Temps par question<select id="multi-time-limit"><option value="10">10 secondes</option><option value="15">15 secondes</option><option value="20" selected>20 secondes</option><option value="30">30 secondes</option><option value="45">45 secondes</option></select></label>
+        </div>
+        <p class="multi-message" id="multi-setup-message" role="status" aria-live="polite"></p>
+        <button type="button" class="button button--big" id="multi-setup-create">Créer la salle et afficher le code</button>
+      </div>
+    </section>
+
     <!-- ================= MULTIJOUEUR : ANIMATEUR ================= -->
     <section class="screen" id="screen-host" hidden aria-labelledby="multi-host-title">
       <div class="card multi-room">
-        <div class="multi-room__top"><div><span class="multi-kicker">PARTIE EN DIRECT</span><h1 id="multi-host-title">Salle animateur</h1></div><button type="button" class="button button--ghost" id="multi-host-close">Fermer la salle</button></div>
+        <div class="multi-room__top"><div><span class="multi-kicker">PARTIE EN DIRECT · <strong id="multi-host-creator"></strong></span><h1 id="multi-host-title">Salle animateur</h1></div><button type="button" class="button button--ghost" id="multi-host-close">Fermer la salle</button></div>
         <div id="multi-host-lobby" class="multi-panel">
           <p class="multi-label">CODE DE LA PARTIE</p><div class="multi-pin" id="multi-host-pin">------</div>
           <p class="multi-share-hint">Les joueurs ouvrent l’adresse ci-dessous sur un appareil connecté au même Wi-Fi.</p>
           <div class="multi-share"><input id="multi-share-url" readonly aria-label="Adresse à partager"><button type="button" class="button button--ghost" id="multi-copy-url">Copier</button></div>
           <div class="multi-room__top multi-room__top--sub"><h2>Joueurs <span class="multi-count" id="multi-host-player-count">0</span></h2><span id="multi-host-status">En attente…</span></div>
           <div class="multi-player-list" id="multi-host-player-list"></div>
-          <div class="multi-host-settings"><label>Questions<select id="multi-question-count"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="all">Toutes</option></select></label><label>Temps par question<select id="multi-time-limit"><option value="10">10 s</option><option value="15">15 s</option><option value="20" selected>20 s</option><option value="30">30 s</option><option value="45">45 s</option></select></label></div>
           <button type="button" class="button button--big" id="multi-host-start" disabled>Lancer quand les joueurs sont prêts</button>
           <p class="multi-room__footnote" id="multi-host-bank-note"></p>
         </div>
@@ -2818,6 +2852,8 @@ Alice,85
     quiz: $('#screen-quiz'),
     results: $('#screen-results'),
     lab: $('#screen-lab'),
+    hostProfile: $('#screen-host-profile'),
+    hostOptions: $('#screen-host-options'),
     host: $('#screen-host'),
     player: $('#screen-player'),
   };
@@ -4133,18 +4169,25 @@ Alice,85
   /* =========================================================
      15. Partie multijoueur en direct
      ========================================================= */
-  const multi = { role: null, pin: null, token: null, bankSize: 0, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
+  const multi = { role: null, pin: null, token: null, hostName: '', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, poll: null, busy: false, renderedQuestion: null };
   const MULTI_SYMBOLS = ['◆', '●', '▲', '■', '✦', '⬟'];
   const MULTI_COLORS = ['#b94d42', '#337ca0', '#b18629', '#577747'];
   const multiSessionKey = 'quiz:multi-session';
-  const multiSetMessage = (message) => { const target = $('#multi-entry-message'); if (target) target.textContent = message || ''; };
-  const multiSaveSession = () => { try { localStorage.setItem(multiSessionKey, JSON.stringify({ role: multi.role, pin: multi.pin, token: multi.token, bankSize: multi.bankSize, shareUrl: multi.shareUrl })); } catch (error) { /* stockage indisponible */ } };
+  const multiSetMessage = (message) => {
+    ['#multi-entry-message', '#multi-profile-message', '#multi-setup-message'].forEach((selector) => { const target = $(selector); if (target) target.textContent = message || ''; });
+  };
+  const multiSaveSession = () => { try { localStorage.setItem(multiSessionKey, JSON.stringify({ role: multi.role, pin: multi.pin, token: multi.token, hostName: multi.hostName, bankSize: multi.bankSize, questionCount: multi.questionCount, timeLimit: multi.timeLimit, shareUrl: multi.shareUrl })); } catch (error) { /* stockage indisponible */ } };
   const multiClearSession = () => { try { localStorage.removeItem(multiSessionKey); } catch (error) { /* stockage indisponible */ } };
 
   const multiRequest = async (url, body) => {
-    const response = await fetch(url, { method: body ? 'POST' : 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    let response;
+    try {
+      response = await fetch(url, { method: body ? 'POST' : 'GET', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    } catch (error) {
+      throw new Error('Serveur multijoueur introuvable. Lance « Lancer le quiz.bat » ou `node server.js`, puis ouvre http://localhost:3000. Une page GitHub seule ne peut pas créer de salle.');
+    }
     let data;
-    try { data = await response.json(); } catch (error) { throw new Error('Le serveur a renvoyé une réponse invalide.'); }
+    try { data = await response.json(); } catch (error) { throw new Error('Cette page ne trouve pas le serveur du quiz. Lance `node server.js` dans le dossier téléchargé et ouvre http://localhost:3000.'); }
     if (!response.ok) throw new Error(data.error || 'Impossible de contacter la salle.');
     return data;
   };
@@ -4232,6 +4275,7 @@ Alice,85
   const renderMultiState = (state) => {
     if (state.role === 'host') {
       if (currentScreen !== 'host') showScreen('host');
+      $('#multi-host-creator').textContent = state.hostName || multi.hostName || 'Animateur';
       $('#multi-host-pin').textContent = state.pin;
       $('#multi-host-player-count').textContent = String(state.onlineCount);
       $('#multi-host-status').textContent = `${state.onlineCount} connecté${state.onlineCount === 1 ? '' : 's'} · ${state.answeredCount} réponse${state.answeredCount === 1 ? '' : 's'}`;
@@ -4304,19 +4348,25 @@ Alice,85
 
   const multiCreate = async () => {
     const bank = buildMultiBank();
-    if (!bank.length) { multiSetMessage('Sélectionne au moins un chapitre avec des questions à choix ou vrai/faux.'); return; }
-    $('#multi-create').disabled = true;
+    if (!bank.length) { multiSetMessage('Aucune question jouable : retourne à l’accueil et sélectionne un chapitre avec des choix ou du vrai/faux.'); return; }
+    multi.questionCount = $('#multi-question-count').value === 'all' ? bank.length : Number($('#multi-question-count').value);
+    multi.timeLimit = Number($('#multi-time-limit').value);
+    $('#multi-setup-create').disabled = true;
     multiSetMessage('Création de la salle…');
     try {
-      const room = await multiRequest('/api/create', { questions: bank, timeLimit: Number($('#multi-time-limit')?.value || 20) });
+      const room = await multiRequest('/api/create', { questions: bank, timeLimit: multi.timeLimit, hostName: multi.hostName });
       Object.assign(multi, { role: 'host', pin: room.pin, token: room.token, bankSize: room.bankSize, shareUrl: `http://${room.address}:${room.port}/?join=${room.pin}`, renderedQuestion: null });
       multiSaveSession();
       history.replaceState({}, '', `/?host=${room.pin}`);
       $('#multi-share-url').value = multi.shareUrl;
-      multiSetMessage('Salle créée. Partage le code avec les joueurs.');
       multiStartPolling();
     } catch (error) { multiSetMessage(error.message); }
-    finally { $('#multi-create').disabled = false; }
+    finally { $('#multi-setup-create').disabled = false; }
+  };
+  const multiBeginHostSetup = () => {
+    multiSetMessage('');
+    $('#multi-host-name').value = multi.hostName || '';
+    showScreen('hostProfile').then(() => $('#multi-host-name').focus());
   };
   const multiJoin = async (event) => {
     event.preventDefault();
@@ -4341,19 +4391,29 @@ Alice,85
     if (multi.pin && multi.token) {
       try { await multiRequest(multiEndpoint(closeRoom && role === 'host' ? 'close' : 'leave'), { token: multi.token }); } catch (error) { /* salle déjà fermée */ }
     }
-    Object.assign(multi, { role: null, pin: null, token: null, bankSize: 0, shareUrl: '', state: null, renderedQuestion: null });
+    Object.assign(multi, { role: null, pin: null, token: null, hostName: '', bankSize: 0, questionCount: 20, timeLimit: 20, shareUrl: '', state: null, renderedQuestion: null });
     multiClearSession(); history.replaceState({}, '', '/');
     multiSetMessage(''); showScreen('home');
   };
   const initMultiplayer = () => {
-    $('#multi-create').addEventListener('click', multiCreate);
+    $('#multi-create').addEventListener('click', multiBeginHostSetup);
+    $('#multi-profile-back').addEventListener('click', () => showScreen('home'));
+    $('#multi-options-back').addEventListener('click', () => showScreen('hostProfile'));
+    $('#multi-profile-continue').addEventListener('click', () => {
+      const name = $('#multi-host-name').value.trim();
+      if (name.length < 2) { $('#multi-profile-message').textContent = 'Entre un pseudo de 2 à 18 caractères pour continuer.'; $('#multi-host-name').focus(); return; }
+      multi.hostName = name.slice(0, 18);
+      $('#multi-profile-message').textContent = '';
+      showScreen('hostOptions');
+    });
+    $('#multi-setup-create').addEventListener('click', multiCreate);
     $('#multi-join-form').addEventListener('submit', multiJoin);
     $('#multi-pin-input').addEventListener('input', (event) => { event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6); });
     $('#multi-copy-url').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText($('#multi-share-url').value); $('#multi-copy-url').textContent = 'Copié !'; setTimeout(() => { $('#multi-copy-url').textContent = 'Copier'; }, 1500); }
       catch (error) { $('#multi-share-url').select(); multiSetMessage('Sélectionne puis copie le lien affiché.'); }
     });
-    $('#multi-host-start').addEventListener('click', () => multiHostAction('start', { count: $('#multi-question-count').value === 'all' ? multi.bankSize : Number($('#multi-question-count').value), timeLimit: Number($('#multi-time-limit').value) }));
+    $('#multi-host-start').addEventListener('click', () => multiHostAction('start', { count: multi.questionCount || Math.min(20, multi.bankSize), timeLimit: multi.timeLimit || 20 }));
     $('#multi-host-reveal').addEventListener('click', () => multiHostAction('reveal'));
     $('#multi-host-next').addEventListener('click', () => multiHostAction('next'));
     $('#multi-host-close').addEventListener('click', () => multiExit(true));
